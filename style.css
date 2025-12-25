@@ -1,0 +1,12 @@
+.like-btn {
+  color: grey;
+  font-size: 20px;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+.like-btn.liked {
+  color: red;
+}
+

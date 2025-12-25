@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>panier d'achat</title>
+</head>
+<body>
+    <div class="cart-item">
+  <button class="like-btn">♥</button>
+  <span class="item-price">25</span>
+  <button class="minus-btn">-</button>
+  <span class="quantity">1</span>
+  <button class="plus-btn">+</button>
+  <button class="delete-btn">Supprimer</button>
+</div>
+
+<h2>Total : <span id="total-price">0</span> €</h2>
+<script>
+    // Sélection des éléments
+const plusBtns = document.querySelectorAll(".plus-btn");
+const minusBtns = document.querySelectorAll(".minus-btn");
+const deleteBtns = document.querySelectorAll(".delete-btn");
+const likeBtns = document.querySelectorAll(".like-btn");
+const totalPriceElement = document.getElementById("total-price");
+
+// Fonction pour calculer le total
+function updateTotal() {
+  let total = 0;
+  const cartItems = document.querySelectorAll(".cart-item");
+
+  cartItems.forEach(item => {
+    const price = parseFloat(item.querySelector(".item-price").innerText);
+    const quantity = parseInt(item.querySelector(".quantity").innerText);
+    total += price * quantity;
+  });
+
+  totalPriceElement.innerText = total;
+}
+
+// Boutons "+"
+plusBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".cart-item");
+    const quantityElement = item.querySelector(".quantity");
+    quantityElement.innerText = parseInt(quantityElement.innerText) + 1;
+    updateTotal();
+  });
+});
+
+// Boutons "-"
+minusBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".cart-item");
+    const quantityElement = item.querySelector(".quantity");
+
+    if (parseInt(quantityElement.innerText) > 1) {
+      quantityElement.innerText = parseInt(quantityElement.innerText) - 1;
+      updateTotal();
+    }
+  });
+});
+
+// Boutons Supprimer
+deleteBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".cart-item");
+    item.remove();
+    updateTotal();
+  });
+});
+
+// Boutons Like (cœur)
+likeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    btn.classList.toggle("liked");
+  });
+});
+
+// Calcul initial
+updateTotal();
+
+</script>
+</body>
+</html>
